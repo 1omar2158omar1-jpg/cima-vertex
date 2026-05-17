@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Only non-file requests go to SSR — Netlify serves existing files first automatically
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/server"
+  status = 200
